@@ -1,11 +1,17 @@
 package com.example.myduit.core
 
+import android.content.res.Configuration
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
@@ -35,11 +41,10 @@ import com.example.myduit.screens.RegisterScreen
 import com.example.myduit.screens.StatisticsScreen
 import com.example.myduit.screens.ReportScreen
 import com.example.myduit.screens.TransactionDetailScreen
-import com.example.myduit.ui.TransactionViewModel
 import com.example.myduit.ui.SettingsViewModel
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import com.example.myduit.ui.TransactionViewModel
 import com.example.myduit.ui.theme.MyDuitTheme
+import java.util.Locale
 
 @Composable
 fun ComposeApp() {
@@ -47,16 +52,18 @@ fun ComposeApp() {
 
     val transactionViewModel: TransactionViewModel = hiltViewModel()
     val settingsViewModel: SettingsViewModel = hiltViewModel()
-    
+
     val isDarkModePref by settingsViewModel.isDarkMode.collectAsState()
-    val isSystemDark = androidx.compose.foundation.isSystemInDarkTheme()
+    val isSystemDark = isSystemInDarkTheme()
     val isDarkMode = isDarkModePref ?: isSystemDark
 
-    // Locale is now handled in MainActivity.attachBaseContext via SettingsRepository
-    // No need to override LocalConfiguration here
+    // Locale from SettingsRepository (async, non-blocking)
+    val language by settingsViewModel.language.collectAsState("id")
+    val config = remember { Configuration() }.also { it.setLocale(Locale(language)) }
 
     CompositionLocalProvider(
-        LocalBackStack provides backStack
+        LocalBackStack provides backStack,
+        LocalConfiguration provides config
     ) {
         MyDuitTheme(darkTheme = isDarkMode) {
             Surface(

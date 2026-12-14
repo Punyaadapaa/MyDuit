@@ -36,6 +36,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.myduit.data.model.Transaction
 import com.example.myduit.navigation.LocalBackStack
 import com.example.myduit.navigation.ManageCategories
+import com.example.myduit.ui.components.AppTopAppBar
 import com.example.myduit.ui.theme.*
 import com.example.myduit.ui.CategoryViewModel
 import com.example.myduit.ui.TransactionViewModel
@@ -108,30 +109,11 @@ fun AddTransactionScreen(
         containerColor = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                IconButton(
-                    onClick = { backStack.removeLastOrNull() },
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(50))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                ) {
-                    Icon(Icons.Default.Close, contentDescription = "Tutup")
-                }
-                Text(
-                    text = if (transactionId != null) "Edit Transaksi" else "Transaksi Baru",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                )
-                Spacer(modifier = Modifier.width(48.dp))
-            }
+            AppTopAppBar(
+                title = if (transactionId != null) "Edit Transaksi" else "Transaksi Baru",
+                showBackButton = true,
+                onBackClick = { backStack.removeLastOrNull() }
+            )
         }
     ) { paddingValues ->
         Box(

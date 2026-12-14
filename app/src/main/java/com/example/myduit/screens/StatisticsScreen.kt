@@ -34,6 +34,7 @@ import com.example.myduit.ui.TransactionViewModel
 import com.example.myduit.ui.CategoryViewModel
 import com.example.myduit.ui.theme.*
 import com.example.myduit.ui.components.AppBottomNavigation
+import com.example.myduit.ui.components.AppTopAppBar
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -191,24 +192,20 @@ fun StatisticsScreen(
             AppBottomNavigation(currentRoute = "Statistics")
         },
         topBar = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                IconButton(onClick = { /* TODO */ }, modifier = Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))) {
-                    Icon(Icons.Default.AccountBalanceWallet, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            AppTopAppBar(
+                title = "Statistik",
+                showBackButton = false,
+                actions = {
+                    IconButton(
+                        onClick = { /* TODO */ },
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                    ) {
+                        Icon(Icons.Default.AccountBalanceWallet, contentDescription = "Wallet", tint = MaterialTheme.colorScheme.primary)
+                    }
                 }
-                Text(
-                    text = "Statistik",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                )
-            }
+            )
         }
     ) { padding ->
         LazyColumn(

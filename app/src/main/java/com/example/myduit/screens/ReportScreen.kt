@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import com.example.myduit.navigation.LocalBackStack
 import com.example.myduit.screens.components.CircularProgressChart
 import com.example.myduit.ui.TransactionViewModel
+import com.example.myduit.ui.components.AppTopAppBar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -42,13 +43,10 @@ fun ReportScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("Laporan & Grafik") },
-                navigationIcon = {
-                    IconButton(onClick = { backStack.removeLastOrNull() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
-                    }
-                }
+            AppTopAppBar(
+                title = "Laporan & Grafik",
+                showBackButton = true,
+                onBackClick = { backStack.removeLastOrNull() }
             )
         }
     ) { padding ->

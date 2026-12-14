@@ -6,9 +6,11 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import java.security.MessageDigest
 import java.security.SecureRandom
 import javax.crypto.SecretKeyFactory
@@ -40,7 +42,10 @@ class UserPreferencesDataStore(private val context: Context) {
         val storedHash = prefs[PIN_HASH_KEY] ?: return false
         val storedSalt = prefs[PIN_SALT_KEY] ?: return false
         val computedHash = hashPin(inputPin, storedSalt)
-        return MessageDigest.isEqual(hexToBytes(storedHash), hexToBytes(computedHash))
+        // Data prefs rusak / bukan hex: anggap PIN salah, bukan crash saat login
+        return runCatching {
+            MessageDigest.isEqual(hexToBytes(storedHash), hexToBytes(computedHash))
+        }.getOrDefault(false)
     }
 
     // Menyimpan username secara asynchronous (suspend function)
@@ -74,12 +79,13 @@ class UserPreferencesDataStore(private val context: Context) {
         return salt.joinToString("") { "%02x".format(it) }
     }
 
-    private fun hashPin(pin: String, saltHex: String): String {
+    // PBKDF2 100k iterasi berat; jangan blokir main thread saat login/daftar
+    private suspend fun hashPin(pin: String, saltHex: String): String = withContext(Dispatchers.Default) {
         val salt = hexToBytes(saltHex)
         val spec = PBEKeySpec(pin.toCharArray(), salt, PBKDF2_ITERATIONS, KEY_LENGTH)
         val factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
         val hash = factory.generateSecret(spec).encoded
-        return hash.joinToString("") { "%02x".format(it) }
+        hash.joinToString("") { "%02x".format(it) }
     }
 
     private fun hexToBytes(hex: String): ByteArray {

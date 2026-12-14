@@ -36,6 +36,7 @@ import com.example.myduit.ui.theme.*
 import com.example.myduit.ui.AuthViewModel
 import com.example.myduit.ui.SettingsViewModel
 import com.example.myduit.ui.components.AppBottomNavigation
+import com.example.myduit.ui.components.AppTopAppBar
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -98,24 +99,20 @@ fun ProfileScreen(
             AppBottomNavigation(currentRoute = "Profile")
         },
         topBar = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    text = "Profil",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                )
-                IconButton(onClick = { /* TODO */ }, modifier = Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))) {
-                    Icon(Icons.Default.NotificationsActive, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            AppTopAppBar(
+                title = "Profil",
+                showBackButton = false,
+                actions = {
+                    IconButton(
+                        onClick = { /* TODO */ },
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                    ) {
+                        Icon(Icons.Default.NotificationsActive, contentDescription = "Notifikasi", tint = MaterialTheme.colorScheme.primary)
+                    }
                 }
-            }
+            )
         }
     ) { padding ->
         LazyColumn(
