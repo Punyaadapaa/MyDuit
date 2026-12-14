@@ -11,6 +11,16 @@
 
 **MyDuit** adalah aplikasi Android berbasis Jetpack Compose yang dirancang untuk membantu mencatat dan melacak arus kas (pemasukan dan pengeluaran) harian dengan mudah dan cepat.
 
+## 📥 Download
+
+APK resmi versi `v1.0` bisa diunduh gratis di [GitHub Releases](https://github.com/Punyaadapaa/MyDuit/releases/latest):
+
+1. Unduh `myduit-v1.0.apk`
+2. Izinkan **Install unknown apps** untuk browser / file manager
+3. Install dan daftar akun lokal (username + PIN 4–8 digit)
+
+Data hanya tersimpan di perangkat; tidak ada server akun dan tidak ada upload data keuangan.
+
 ---
 
 ## 📋 Checklist Tugas PAB
