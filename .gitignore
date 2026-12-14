@@ -7,3 +7,5 @@ local.properties
 .vscode/
 # Generated Gradle daemon JVM properties (foojay toolchain cache)
 gradle/gradle-daemon-jvm.properties
+# Kunci signing rilis, jangan pernah di-commit
+keystore.properties
