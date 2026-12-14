@@ -25,6 +25,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.myduit.data.model.Category
 import com.example.myduit.navigation.LocalBackStack
 import com.example.myduit.ui.CategoryViewModel
+import com.example.myduit.ui.components.AppTopAppBar
 import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,30 +42,11 @@ fun ManageCategoriesScreen(
         containerColor = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                IconButton(
-                    onClick = { backStack.removeLastOrNull() },
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                ) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali", tint = MaterialTheme.colorScheme.primary)
-                }
-                Text(
-                    text = "Kelola Kategori",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                )
-                Spacer(modifier = Modifier.width(48.dp))
-            }
+            AppTopAppBar(
+                title = "Kelola Kategori",
+                showBackButton = true,
+                onBackClick = { backStack.removeLastOrNull() }
+            )
         },
         floatingActionButton = {
             FloatingActionButton(

@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.sp
 import com.example.myduit.ui.TransactionViewModel
 import com.example.myduit.ui.theme.*
 import com.example.myduit.ui.components.AppBottomNavigation
+import com.example.myduit.ui.components.AppTopAppBar
 import com.example.myduit.navigation.LocalBackStack
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -100,12 +101,13 @@ fun ExportScreen(
                 scope.launch {
                     try {
                         val csvData = transactionViewModel.buildReportCsv(filteredTransactions) 
-                        context.contentResolver.openOutputStream(uri)?.use { outputStream ->
-                            outputStream.write(csvData.toByteArray())
-                        }
+                        val outputStream = context.contentResolver.openOutputStream(uri)
+                            ?: error("stream tujuan tidak tersedia")
+                        outputStream.use { it.write(csvData.toByteArray(Charsets.UTF_8)) }
                         Toast.makeText(context, "Laporan berhasil diekspor!", Toast.LENGTH_SHORT).show()
                     } catch (e: Exception) {
-                        Toast.makeText(context, "Gagal mengekspor laporan: ${e.message}", Toast.LENGTH_LONG).show()
+                        // Jangan tampilkan detail internal ke user
+                        Toast.makeText(context, "Gagal mengekspor laporan", Toast.LENGTH_LONG).show()
                     }
                 }
             }
@@ -119,32 +121,11 @@ fun ExportScreen(
             AppBottomNavigation(currentRoute = "Export")
         },
         topBar = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                IconButton(
-                    onClick = { backStack.removeLastOrNull() },
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(50))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                ) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali", tint = MaterialTheme.colorScheme.primary)
-                }
-                Text(
-                    text = "Ekspor Laporan",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    ),
-                    modifier = Modifier.weight(1f),
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                )
-                Spacer(modifier = Modifier.width(48.dp)) // Untuk menyeimbangkan layout
-            }
+            AppTopAppBar(
+                title = "Ekspor Laporan",
+                showBackButton = true,
+                onBackClick = { backStack.removeLastOrNull() }
+            )
         }
     ) { padding ->
         LazyColumn(
@@ -214,39 +195,43 @@ fun ExportScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Column(modifier = Modifier.width(0.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("Dari", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            OutlinedTextField(
-                                value = fromDate,
-                                onValueChange = {},
-                                readOnly = true,
-                                enabled = false,
-                                leadingIcon = { Icon(Icons.Default.CalendarToday, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) },
-                                modifier = Modifier.fillMaxWidth().clickable { fromDatePicker.show() },
-                                shape = RoundedCornerShape(8.dp),
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    disabledTextColor = MaterialTheme.colorScheme.onSurface,
-                                    disabledBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                                    disabledContainerColor = MaterialTheme.colorScheme.surface
+                            Box(modifier = Modifier.fillMaxWidth().clickable { fromDatePicker.show() }) {
+                                OutlinedTextField(
+                                    value = fromDate,
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    enabled = false,
+                                    leadingIcon = { Icon(Icons.Default.CalendarToday, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(8.dp),
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        disabledTextColor = MaterialTheme.colorScheme.onSurface,
+                                        disabledBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                                        disabledContainerColor = MaterialTheme.colorScheme.surface
+                                    )
                                 )
-                            )
+                            }
                         }
-                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Column(modifier = Modifier.width(0.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("Sampai", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            OutlinedTextField(
-                                value = toDate,
-                                onValueChange = {},
-                                readOnly = true,
-                                enabled = false,
-                                leadingIcon = { Icon(Icons.Default.CalendarToday, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) },
-                                modifier = Modifier.fillMaxWidth().clickable { toDatePicker.show() },
-                                shape = RoundedCornerShape(8.dp),
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    disabledTextColor = MaterialTheme.colorScheme.onSurface,
-                                    disabledBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                                    disabledContainerColor = MaterialTheme.colorScheme.surface
+                            Box(modifier = Modifier.fillMaxWidth().clickable { toDatePicker.show() }) {
+                                OutlinedTextField(
+                                    value = toDate,
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    enabled = false,
+                                    leadingIcon = { Icon(Icons.Default.CalendarToday, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(8.dp),
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        disabledTextColor = MaterialTheme.colorScheme.onSurface,
+                                        disabledBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                                        disabledContainerColor = MaterialTheme.colorScheme.surface
+                                    )
                                 )
-                            )
+                            }
                         }
                     }
                 }

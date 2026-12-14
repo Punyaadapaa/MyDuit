@@ -42,6 +42,8 @@ import com.example.myduit.navigation.LocalBackStack
 import com.example.myduit.ui.TransactionViewModel
 import com.example.myduit.ui.CategoryViewModel
 import com.example.myduit.ui.theme.*
+import com.example.myduit.ui.components.AppTopAppBar
+import com.example.myduit.ui.components.AppTopAppBarWithActionIcon
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.Locale
@@ -94,37 +96,14 @@ fun TransactionDetailScreen(
         containerColor = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                IconButton(
-                    onClick = { backStack.removeLastOrNull() },
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                ) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali", tint = MaterialTheme.colorScheme.primary)
-                }
-                Text(
-                    text = "Transaction Detail",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                )
-                IconButton(
-                    onClick = { backStack.add(AddTransaction(transactionId)) },
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                ) {
-                    Icon(Icons.Filled.Edit, contentDescription = "Edit", tint = MaterialTheme.colorScheme.primary)
-                }
-            }
+            AppTopAppBarWithActionIcon(
+                title = "Detail Transaksi",
+                showBackButton = true,
+                onBackClick = { backStack.removeLastOrNull() },
+                actionIcon = Icons.Filled.Edit,
+                actionContentDescription = "Edit",
+                onActionClick = { backStack.add(AddTransaction(transactionId)) }
+            )
         }
     ) { padding ->
         Column(
